@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Water AI Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI';
+            background: #0f172a;
+            color: white;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: #020617;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #38bdf8;
+        }
+
+        .navbar b {
+            color: #38bdf8;
+            font-size: 20px;
+        }
+
+        .nav-links a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #38bdf8;
+            border-bottom: 2px solid #38bdf8;
+        }
+
+        .accuracy {
+            background: #22c55e;
+            padding: 5px 15px;
+            border-radius: 20px;
+            color: black;
+            font-weight: bold;
+        }
+
+        /* MAIN */
+        .main {
+            padding: 30px;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.4);
+        }
+
+        /* INPUTS */
+        input {
+            width: 45%;
+            padding: 12px;
+            margin: 10px;
+            border-radius: 6px;
+            border: none;
+            outline: none;
+        }
+
+        button {
+            padding: 12px 25px;
+            background: #38bdf8;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #0ea5e9;
+        }
+
+        .safe { color: #22c55e; }
+        .unsafe { color: #ef4444; }
+
+        /* CHART */
+        .chart-box {
+            width: 350px;
+            margin: 20px auto;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+
+    <b>💧 Water AI</b>
+
+    <div class="nav-links">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/reviews">Reviews</a>
+        <a href="/about">About</a>
+        <a href="/logout" style="color:#ef4444;">Logout</a>
+    </div>
+
+    <div class="accuracy">
+        Accuracy: 95.8%
+    </div>
+
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+    <h2>Water Quality Prediction</h2>
+
+    <div class="card">
+        <form method="POST" action="/predict">
+
+            <input name="aluminium" placeholder="Aluminium">
+            <input name="ammonia" placeholder="Ammonia">
+            <input name="arsenic" placeholder="Arsenic">
+            <input name="barium" placeholder="Barium">
+            <input name="cadmium" placeholder="Cadmium">
+            <input name="chloramine" placeholder="Chloramine">
+            <input name="chromium" placeholder="Chromium">
+            <input name="copper" placeholder="Copper">
+            <input name="fluoride" placeholder="Fluoride">
+            <input name="bacteria" placeholder="Bacteria">
+            <input name="viruses" placeholder="Viruses">
+            <input name="lead" placeholder="Lead">
+            <input name="nitrates" placeholder="Nitrates">
+            <input name="nitrites" placeholder="Nitrites">
+            <input name="mercury" placeholder="Mercury">
+            <input name="perchlorate" placeholder="Perchlorate">
+            <input name="radium" placeholder="Radium">
+            <input name="selenium" placeholder="Selenium">
+            <input name="silver" placeholder="Silver">
+            <input name="uranium" placeholder="Uranium">
+
+            <br><br>
+            <button type="submit">Predict</button>
+        </form>
+    </div>
+
+    {% if prediction %}
+    <div class="card">
+
+        <h2 class="{{ 'safe' if prediction == 'Safe' else 'unsafe' }}">
+            Result: {{ prediction }}
+        </h2>
+
+        <h3>Confidence: {{ confidence }}%</h3>
+
+        <!-- PIE CHART -->
+        <div class="chart-box">
+            <canvas id="chart"></canvas>
+        </div>
+
+    </div>
+
+    <script>
+    new Chart(document.getElementById("chart"), {
+        type: "pie",
+        data: {
+            labels: ["Confidence", "Remaining"],
+            datasets: [{
+                data: [{{ confidence }}, {{ remaining }}],
+                backgroundColor: ["#22c55e", "#ef4444"]
+            }]
+        }
+    });
+    </script>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

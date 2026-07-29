@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reviews</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI';
+            background: #0f172a;
+            color: white;
+        }
+
+        .container {
+            width: 70%;
+            margin: auto;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #38bdf8;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+        }
+
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            margin-bottom: 10px;
+        }
+
+        select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            margin-bottom: 10px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #38bdf8;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            color: black;
+        }
+
+        .review-box {
+            background: #020617;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+
+        .stars {
+            color: gold;
+            font-size: 18px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 10px;
+            color: #38bdf8;
+            text-decoration: none;
+        }
+
+        .rating-avg {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>⭐ Customer Reviews</h1>
+
+    <!-- Average Rating -->
+    <div class="rating-avg">
+        ⭐ Average Rating:
+        {% if reviews|length > 0 %}
+            {{
+                (reviews | map(attribute='rating') | sum) / (reviews|length)
+            }} / 5
+        {% else %}
+            No ratings yet
+        {% endif %}
+    </div>
+
+    <!-- Add Review -->
+    <div class="card">
+        <form method="POST">
+            <textarea name="text" placeholder="Write your review..." required></textarea>
+
+            <select name="rating" required>
+                <option value="">Select Rating</option>
+                <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+                <option value="4">⭐⭐⭐⭐ Good</option>
+                <option value="3">⭐⭐⭐ Average</option>
+                <option value="2">⭐⭐ Poor</option>
+                <option value="1">⭐ Bad</option>
+            </select>
+
+            <button>Submit Review</button>
+        </form>
+    </div>
+
+    <!-- Display Reviews -->
+    {% for r in reviews %}
+    <div class="review-box">
+        <div class="stars">
+            {% for i in range(r.rating) %}
+                ⭐
+            {% endfor %}
+        </div>
+        <p>{{ r.text }}</p>
+    </div>
+    {% endfor %}
+
+    <a href="/dashboard" class="back">⬅ Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

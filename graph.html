@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<canvas id="chart"></canvas>
+
+<script>
+new Chart(document.getElementById("chart"), {
+type: "bar",
+data: {
+labels: ["pH","Hardness","Solids","Chloramines","Sulfate"],
+datasets: [{ data: [7,150,200,8,300] }]
+}
+});
+</script>
+
+<a href="/dashboard">Back</a>
+
+</body>
+</html>
